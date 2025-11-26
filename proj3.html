@@ -1,0 +1,161 @@
+<!-- tast-2 alternetive -->
+
+<!-- Build a fully functional calculator to practice DOM manipulation, event handling, and basic arithmetic operations.
+
+Implement functions to handle input parsing, event listeners on equal button, error handling, keyboard input handling. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eceff1;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: #222;
+      padding: 20px;
+      border-radius: 15px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 28px;
+      text-align: right;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #111;
+      color: #0f0;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 18px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover { background: #444; }
+
+    .operator { background: #ff9500; }
+    .operator:hover { background: #e08900; }
+
+    .equal { background: #28a745; }
+    .equal:hover { background: #1e7e34; }
+
+    .clear { background: #dc3545; }
+    .clear:hover { background: #b02a37; }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+      <button class="clear" data-key="c">C</button>
+      <button data-key="(">(</button>
+      <button data-key=")">)</button>
+      <button class="operator" data-key="/">÷</button>
+
+      <button data-key="7">7</button>
+      <button data-key="8">8</button>
+      <button data-key="9">9</button>
+      <button class="operator" data-key="*">×</button>
+
+      <button data-key="4">4</button>
+      <button data-key="5">5</button>
+      <button data-key="6">6</button>
+      <button class="operator" data-key="-">−</button>
+
+      <button data-key="1">1</button>
+      <button data-key="2">2</button>
+      <button data-key="3">3</button>
+      <button class="operator" data-key="+">+</button>
+
+      <button data-key="0">0</button>
+      <button data-key=".">.</button>
+      <button class="equal" data-key="=">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendValue(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    function calculate() {
+      try {
+        const result = eval(display.value);
+        if (result === undefined || result === null) return;
+        display.value = result;
+      } catch (error) {
+        display.value = 'Error';
+        setTimeout(() => display.value = '', 1200);
+      }
+    }
+
+    // Event listeners for buttons
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+
+        if (key === 'c') clearDisplay();
+        else if (key === '=') calculate();
+        else appendValue(key);
+      });
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      const key = e.key;
+
+      if (!isNaN(key) || ['+', '-', '*', '/', '.', '(', ')'].includes(key)) {
+        appendValue(key);
+      }
+
+      if (key === 'Enter') {
+        e.preventDefault();
+        calculate();
+      }
+
+      if (key === 'Backspace') {
+        display.value = display.value.slice(0, -1);
+      }
+
+      if (key.toLowerCase() === 'c') clearDisplay();
+    });
+  </script>
+
+</body>
+</html>
